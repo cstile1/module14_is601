@@ -1,22 +1,10 @@
-# app/auth/redis.py
-import aioredis
-from app.core.config import get_settings
+# Redis disabled for Module 14 — stubbed functions for compatibility with Python 3.13
+# These no-op functions allow JWT blacklist code to run without aioredis.
 
-settings = get_settings()
+def add_to_blacklist(jti: str, exp: int = None):
+    """Pretend to add token to blacklist (no operation)."""
+    return True
 
-async def get_redis():
-    if not hasattr(get_redis, "redis"):
-        get_redis.redis = await aioredis.from_url(
-            settings.REDIS_URL or "redis://localhost"
-        )
-    return get_redis.redis
-
-async def add_to_blacklist(jti: str, exp: int):
-    """Add a token's JTI to the blacklist"""
-    redis = await get_redis()
-    await redis.set(f"blacklist:{jti}", "1", ex=exp)
-
-async def is_blacklisted(jti: str) -> bool:
-    """Check if a token's JTI is blacklisted"""
-    redis = await get_redis()
-    return await redis.exists(f"blacklist:{jti}")
+def is_blacklisted(jti: str) -> bool:
+    """Pretend no tokens are blacklisted."""
+    return False
